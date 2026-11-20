@@ -106,7 +106,7 @@ The 3D view selection is automatically updated to let you click the "+" button c
 
 Trackparts that mark the start of a sequence are the only ones that will have their position/rotation exported in the level's `.ini` file, the other trackparts will be calculated by the game.
 
-Trackparts that can be respawned from (starts, checkpoints) can be imported at the endpoint of a selected trackpart, but they will always be isolated in their own sequence as they will often need to be raised manually to have their respawn point at the road level (otherwise cars can get stuck after respawning).
+In some game worlds, trackparts that can be respawned from (starts, checkpoints) need to be isolated in their own sequence and raised manually to have their respawn point at the road level, otherwise cars can get stuck after respawning.
 
 ![Trackpart props](../images/trackpart_props.png)
 

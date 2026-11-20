@@ -236,11 +236,7 @@ def add_user(scene, descriptor):
     descriptor_in.import_file(filepath, scene)
     obj = bpy.context.active_object
     if prev:
-        skip_link = False
-        # allow appending a respawnable trackparts for convenience, but no link
-        if obj.madtracks.object_type in respawn_types:
-            skip_link = True
-        append(scene, obj, prev, skip_link)
+        append(scene, obj, prev)
     else:
         # move trackpart to 3D cursor
         obj.location = bpy.context.scene.cursor_location
@@ -251,7 +247,7 @@ def add_user(scene, descriptor):
     props.as_instance = as_instance_save
 
 
-def append(scene, obj, prev, skip_link=False):
+def append(scene, obj, prev):
     """
     Shared method with level importer to append and optionally link
     a trackpart to another one.
@@ -277,15 +273,12 @@ def append(scene, obj, prev, skip_link=False):
         dummy_pos = np.matmul(dummy_pos, np.transpose(prev_rot))
         obj.location = np.add(prev_pos, dummy_pos)
 
-    if skip_link:
-        obj.select = False
-    if not skip_link:
-        obj.select = True
-        prev.select = False
-        # set prev as active for nextt_update_func to link both trackparts
-        scene.objects.active = prev
-        prev.madtracks.nextt = obj
-        scene.objects.active = obj
+    obj.select = True
+    prev.select = False
+    # set prev as active for nextt_update_func to link both trackparts
+    scene.objects.active = prev
+    prev.madtracks.nextt = obj
+    scene.objects.active = obj
 
 
 def invert(scene, obj):
@@ -342,7 +335,7 @@ def recalculate(scene):
         if obj.madtracks.is_trackpart and not obj.madtracks.prev:
             while obj.madtracks.is_trackpart and obj.madtracks.nextt:
                 # move the next trackpart after this one
-                append(scene, obj.madtracks.nextt, obj, skip_link=True)
+                append(scene, obj.madtracks.nextt, obj)
                 obj = obj.madtracks.nextt
                 if obj.madtracks.invert:
                     invert(scene, obj)

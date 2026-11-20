@@ -136,7 +136,7 @@ def setup_scene(scene):
     bpy.ops.object.select_all(action='DESELECT')
 
     light_instances = []
-    checkpoint_names = []
+    checkpoints = []
     # loop through objects matching the level INI order
     for i in range(len(scene.objects), 0, -1):
         obj = scene.objects[i-1]
@@ -147,25 +147,32 @@ def setup_scene(scene):
         if obj.parent:
             # skip, can be pieces of a breakable object for example
             continue
-        if obj.madtracks.object_type == "checkpoint" and props.level_use_checkpoint_names:
-            # add in alphanumerical order in last
-            checkpoint_names.append(obj.name)
+        if obj.madtracks.object_type == "checkpoint":
+            # add in last
+            checkpoints.append(obj.name)
             continue
-        if obj.madtracks.prev:
-            # skip, is part of a sequence
-            continue
+        prev = obj.madtracks.prev
+        if prev:
+            if not(prev.madtracks.object_type == "checkpoint" and not prev.madtracks.prev):
+                # skip, taking into account checkpoints added in last
+                continue
         if obj.madtracks.ldo and not obj.madtracks.is_collectible:
             light_instances.append(LightInstance(obj.name, obj.madtracks.ldo, bakeable(obj)))
         if obj.madtracks.is_trackpart:
-            # loop thru trackpart sequence
+            # loop thru trackpart sequence, protect from infinite loops in any case
+            head = obj
             while obj.madtracks.nextt:
                 obj = obj.madtracks.nextt
-                light_instances.append(LightInstance(obj.name, obj.madtracks.ldo, bakeable(obj)))
-    if props.level_use_checkpoint_names:
-        # loop through checkpoints
-        for name in sorted(checkpoint_names):
-            obj = scene.objects[name]
-            light_instances.append(LightInstance(obj.name, obj.madtracks.ldo, bakeable(obj)))
+                if obj == head:
+                    set_error('exporting trackpart sequences', "Infinite loop detected")
+                    return
+                if obj.madtracks.object_type != "checkpoint":
+                    light_instances.append(LightInstance(obj.name, obj.madtracks.ldo, bakeable(obj)))
+
+    # loop through checkpoints
+    for name in sorted(checkpoints):
+        obj = scene.objects[name]
+        light_instances.append(LightInstance(obj.name, obj.madtracks.ldo, bakeable(obj)))
     
     for instance in light_instances:
         dprint("Instance: {} {} bake: {}".format(instance.name, instance.ldo, instance.bake))

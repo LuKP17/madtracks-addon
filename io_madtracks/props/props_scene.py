@@ -81,11 +81,6 @@ class MadSceneProperties(bpy.types.PropertyGroup):
         default = False,
         description = "For visualization only. Import the associated LDL file at the same time, matching the instances from both files"
     )
-    level_use_checkpoint_names = BoolProperty(
-        name = "Use Checkpoint Names",
-        default = True,
-        description = "Checkpoints order is based on their names in alphanumerical order instead of creation date"
-    )
     reverse_ai_paths = BoolProperty(
         name = "Reverse Paths",
         default = False,

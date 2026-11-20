@@ -90,6 +90,16 @@ def import_file(filepath, scene):
             set_error('importing a level', "Import of level instance failed")
             return
     
+    # rename checkpoints preserving the order
+    check_name = ""
+    value = ord('A')
+    for obj in reversed(scene.objects):
+        if obj.madtracks.object_type == "checkpoint":
+            obj.name = "check" + chr(value)
+            value += 1
+            if value > ord('Z'):
+                value = ord('A')
+    
     if lightmap:
         lightmap_file.close()
         if lightmap.instance_cnt > 0:
@@ -143,7 +153,6 @@ def import_descriptor_instance(section, lightmap, scene):
 
     ldo_filename = None
     is_trackpart = False
-    respawnable = False
     is_collectible = False
     with open_insensitive(props.work_dir + DESCRIPTOR_PATH + filename, 'r') as file:
         descriptor = INI(file).as_dict()
@@ -152,8 +161,6 @@ def import_descriptor_instance(section, lightmap, scene):
         if "objecttype" in descriptor['object'].keys():
             if descriptor['object']['objecttype'] in trackpart_types:
                 is_trackpart = True
-            if descriptor['object']['objecttype'] in respawn_types:
-                respawnable = True
             if descriptor['object']['objecttype'] in collectible_types:
                 is_collectible = True
 
@@ -212,7 +219,7 @@ def import_descriptor_instance(section, lightmap, scene):
         elif len(section.params) == 1:
             # part of a trackpart sequence
             prev = bpy.context.selected_objects[0]
-            trackpart.append(scene, obj, prev, skip_link=respawnable)
+            trackpart.append(scene, obj, prev)
         if obj.madtracks.invert:
             trackpart.invert(scene, obj)
 

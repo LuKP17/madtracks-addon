@@ -37,11 +37,13 @@ def export_file(filepath, scene):
     """
     props = scene.madtracks
 
+    trackpart.recalculate(scene)
+
     with open(filepath, 'w') as fini:
         # empty line like the original levels
         fini.write("\n")
         # loop thru objects by creation order
-        checkpoint_names = []
+        checkpoints = []
         for i in range(len(scene.objects), 0, -1):
             obj = scene.objects[i-1]
             if obj.madtracks.is_world:
@@ -50,13 +52,15 @@ def export_file(filepath, scene):
             if obj.parent:
                 # skip, can be pieces of a breakable object for example
                 continue
-            if obj.madtracks.object_type == "checkpoint" and props.level_use_checkpoint_names:
-                # export in alphanumerical order instead
-                checkpoint_names.append(obj.name)
+            if obj.madtracks.object_type == "checkpoint":
+                # export in last
+                checkpoints.append(obj.name)
                 continue
-            if obj.madtracks.prev:
-                # skip, is part of a sequence
-                continue
+            prev = obj.madtracks.prev
+            if prev:
+                if not(prev.madtracks.object_type == "checkpoint" and not prev.madtracks.prev):
+                    # skip, taking into account checkpoints exported in last
+                    continue
             export_instance(fini, obj)
             if obj.madtracks.is_trackpart:
                 # loop thru trackpart sequence, protect from infinite loops in any case
@@ -66,14 +70,13 @@ def export_file(filepath, scene):
                     if obj == head:
                         set_error('exporting trackpart sequences', "Infinite loop detected")
                         return
-                    # object location/rotation calculated by the game engine
-                    export_instance(fini, obj, location=False, rotation=False)
+                    if obj.madtracks.object_type != "checkpoint":
+                        # object location/rotation calculated by the game engine
+                        export_instance(fini, obj, location=False, rotation=False)
 
-        if props.level_use_checkpoint_names:
-            # export checkpoints in alphanumerical order
-            for name in sorted(checkpoint_names):
-                obj = scene.objects[name]
-                export_instance(fini, obj)
+        for name in sorted(checkpoints):
+            obj = scene.objects[name]
+            export_instance(fini, obj)
 
 
 def export_instance(fini, obj, location=True, rotation=True):
