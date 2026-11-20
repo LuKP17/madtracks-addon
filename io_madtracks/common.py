@@ -355,5 +355,8 @@ def float_format(value):
         value = 0.000000
     return '{:f}'.format(value)
 
-def vector_format(vector):
-    return "{},{},{}".format(vector[0], vector[1], vector[2])
+def vector_format(vector, as_floats=False):
+    if as_floats:
+        return "{},{},{}".format(float_format(vector[0]), float_format(vector[1]), float_format(vector[2]))
+    else:
+        return "{},{},{}".format(vector[0], vector[1], vector[2])

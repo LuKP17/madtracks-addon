@@ -17,12 +17,17 @@ Description:
 if "bpy" in locals():
     import imp
     imp.reload(common)
+    imp.reload(madini)
 
 from . import common
+from . import madini
 
 from .common import *
+from .madini import *
 
 from math import radians, sqrt
+
+import os
 
 # default DAM settings when creating spectator cameras
 settings = {
@@ -151,7 +156,8 @@ def reset_spec_cams(scene):
     return
 
 
-def export_spec_cams(scene):
+def export_spec_cams(filepath, scene):
+    # get cameras
     if not "Spectator_camera" in bpy.data.cameras.keys():
         set_error('exporting cameras', "No spectator camera found")
         return
@@ -164,25 +170,39 @@ def export_spec_cams(scene):
     cam_data = bpy.data.cameras['Spectator_camera']
     intro_cam = scene.objects["Camera_Intro"]
     outro_cam = scene.objects["Camera_Outro"]
-    # switch to text editor with new text file
-    bpy.context.area.type = 'TEXT_EDITOR'
-    bpy.ops.text.new()
-    text = bpy.context.space_data.text
-    text.write("[Spectator_camera]\n")
-    write_spec_cam(text, intro_cam)
-    text.write("\n[Spectator_camera_2]\n")
-    write_spec_cam(text, outro_cam)
+    # read and delete .dam file
+    with open(filepath, 'r') as file:
+        dam = INI(file)
+    os.remove(filepath)
+    # update cameras settings
+    for section in dam.sections:
+        if section.name.lower() == "spectator_camera":
+            update_spec_cam(section, intro_cam)
+        elif section.name.lower() == "spectator_camera_2":
+            update_spec_cam(section, outro_cam)
+    # write .dam file with cameras
+    with open(filepath, 'w') as file:
+        dam.write(file)
     return
 
 
-def write_spec_cam(text, cam):
+def update_spec_cam(section, cam):
     rotcenter_pos = to_madtracks_axis(cam.constraints["Pivot"].target.location)
     lookat_pos = to_madtracks_axis(cam.constraints["Track To"].target.location)
-    text.write("RotCenter = " + float_format(rotcenter_pos[0]) + "," + float_format(rotcenter_pos[1]) + "," + float_format(rotcenter_pos[2]) + "\n")
-    text.write("LookAt = " + float_format(lookat_pos[0]) + "," + float_format(lookat_pos[1]) + "," + float_format(lookat_pos[2]) + "\n")
-    text.write("Heigth = {}\n".format(float_format(to_madtracks_scale(cam.location[2]))))
-    text.write("Radius = {}\n".format(float_format(to_madtracks_scale(sqrt(cam.location[0]**2 + cam.location[1]**2)))))
-    text.write("UpRange = {}\n".format(float_format(settings['uprange'])))
-    text.write("RotSpeed = {}\n".format(float_format(settings['rotspeed'])))
-    text.write("UpSpeed = {}\n".format(float_format(settings['upspeed'])))
-    text.write("IntroLength = {}\n".format(float_format(settings['introlength'])))
+    for param in section.params:
+        if param.name.lower() == "rotcenter":
+            param.value = rotcenter_pos
+        elif param.name.lower() == "lookat":
+            param.value = lookat_pos
+        elif param.name.lower() == "heigth":
+            param.value = to_madtracks_scale(cam.location[2])
+        elif param.name.lower() == "radius":
+            param.value = to_madtracks_scale(sqrt(cam.location[0]**2 + cam.location[1]**2))
+        elif param.name.lower() == "uprange":
+            param.value = settings['uprange']
+        elif param.name.lower() == "rotspeed":
+            param.value = settings['rotspeed']
+        elif param.name.lower() == "upspeed":
+            param.value = settings['upspeed']
+        elif param.name.lower() == "introlength":
+            param.value = settings['introlength']

@@ -18,6 +18,8 @@ This dedicated .ini parser was written to support this dialect.
 
 """
 
+from .common import *
+
 class INI:
     """
     Reads and writes a Mad Tracks .ini file
@@ -48,9 +50,9 @@ class INI:
             if "//" in line:
                 line = line.rsplit("//", 1)[0]
                 line = line + "\n"
-            # remove all whitespaces and tabs
-            line = line.replace(" ", "")
-            line = line.replace("\t", "")
+            # remove whitespaces and tabs
+            line = line.strip()
+            line = line.strip("\t")
             # handle last line
             if "\n" not in line:
                 if len(line) > 1:
@@ -72,11 +74,14 @@ class INI:
                 # read parameter
                 parameter = Parameter()
                 parameter.name, value = line[:-1].split("=", 1)
-                parameter.name = parameter.name
+                # remove whitespaces and tabs
+                parameter.name = parameter.name.strip()
+                parameter.name = parameter.name.strip('\t')
+                value = value.strip()
+                value = value.strip('\t')
                 if value[0] == '"' or value[-4:] == ".ldo":  # thanks Load Inc
                     # string value
                     parameter.value = value.replace("\"", "")
-                    parameter.value = parameter.value
                 elif "," in value:
                     # multiple numbers
                     value = value.split(",")
@@ -92,6 +97,14 @@ class INI:
                         parameter.value = int(value)
                 # add parameter to the last section added
                 self.sections[-1].params.append(parameter)
+    
+    def write(self, file):
+        file.write('\n')
+        for section in self.sections:
+            file.write("[{}]\n".format(section.name))
+            for param in section.params:
+                file.write("{} = {}\n".format(param.name, param.format_value()))
+            file.write('\n')
                 
     def as_dict(self):
         dic = {}
@@ -124,3 +137,14 @@ class Parameter:
     def __init__(self):
         self.name = ""
         self.value = None
+    
+    def format_value(self):
+        val_type = type(self.value)
+        if val_type == str:
+            return '"' + self.value + '"'
+        elif val_type == float:
+            return float_format(self.value)
+        elif val_type == list:
+            return vector_format(self.value, as_floats=bool(type(self.value[0]) == float))
+        else:
+            return self.value

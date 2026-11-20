@@ -174,7 +174,7 @@ Press *Ctrl+Shift+DownArrow* to reset the camera rotation before moving it on th
 
 Select the outro camera and press *Ctrl+Numpad 0* to set it as active. Select the outro camera markers and repeat the previous steps.
 
-Once done, click the "Export Cameras" editor button and paste the cameras settings in the level `.dam` file. You can set the "UpSpeed" parameter to 1.00000 to enable the up and down camera movement and adjust other values if needed. The up and down movement will be visible in Blender only after importing the `.dam` file, and you won't be able to edit the cameras freely anymore because of the animation keyframes.
+Once done, click the "Export Cameras" editor button and select the level `.dam` file. You can then edit the file manually by setting the "UpSpeed" parameter to 1.00000 to enable the up and down camera movement and adjust other values if needed. The up and down movement will be visible in Blender only after importing the `.dam` file, and you won't be able to edit the cameras freely anymore because of the animation keyframes.
 
 ### 5) Creating a lightmap
 

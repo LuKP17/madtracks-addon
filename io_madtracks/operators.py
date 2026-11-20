@@ -538,12 +538,20 @@ class ButtonCamerasReset(bpy.types.Operator):
 class ButtonCamerasExport(bpy.types.Operator):
     bl_idname = "camera.export_spec_cams"
     bl_label = "Export Cameras"
-    bl_description = "Write intro/outro cameras settings to paste in the level .dam file"
+    bl_description = "Export intro/outro cameras settings to the level .dam file"
+
+    filepath = bpy.props.StringProperty(subtype="FILE_PATH")
 
     def execute(self, context):
         scene = context.scene
+
+        frmt = get_format(self.filepath)
+
+        if frmt != FORMAT_DAM:
+            msg_box("Please select a .dam file.")
+            return {'CANCELLED'}
         
-        camera.export_spec_cams(scene)
+        camera.export_spec_cams(self.filepath, scene)
 
         # Gets any encountered errors
         errors = get_errors()
@@ -554,3 +562,7 @@ class ButtonCamerasExport(bpy.types.Operator):
             )
         context.window.cursor_set("DEFAULT")
         return {"FINISHED"}
+    
+    def invoke(self, context, event):
+        context.window_manager.fileselect_add(self)
+        return {"RUNNING_MODAL"}
