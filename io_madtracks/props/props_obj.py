@@ -71,6 +71,23 @@ def nextt_update_func(self, context):
         # update other end of the link
         nextt.madtracks.prev = obj
 
+def prev_update_func(self, context):
+    scene = context.scene
+
+    obj = context.active_object
+    prev = obj.madtracks.prev
+    if not prev:
+        return
+    if prev == obj:
+        obj.madtracks.prev = None
+        msg_box("Can't link an object with itself", icon='ERROR')
+        return
+    if obj.type == 'EMPTY' and not prev.madtracks.is_ainode:
+        # AI nodes always point to other nodes
+        obj.madtracks.prev = None
+        msg_box("Object isn't an AI node", icon='ERROR')
+        return
+
 
 class MadObjectProperties(bpy.types.PropertyGroup):
     # Common
@@ -199,5 +216,6 @@ class MadObjectProperties(bpy.types.PropertyGroup):
     prev = PointerProperty(
         type = bpy.types.Object,
         name = "Root",
-        description = "Root node of branching path"
+        description = "Root node of branching path",
+        update = prev_update_func
     )
