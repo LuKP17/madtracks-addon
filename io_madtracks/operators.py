@@ -281,6 +281,9 @@ class ExportMad(bpy.types.Operator):
 
         layout.label("Export {}:".format(FORMATS[frmt]))
         box = layout.box()
+
+        if frmt == FORMAT_DESCRIPTOR:
+            box.prop(props, "lighting_method")
         
         elif frmt == FORMAT_GRA:
             box.prop(props, "reverse_ai_paths")
@@ -289,9 +292,14 @@ class ExportMad(bpy.types.Operator):
             box.label("No options available.")
     
     def invoke(self, context, event):
-        if context.scene.madtracks.work_dir == "":
+        scene = context.scene
+
+        if scene.madtracks.work_dir == "":
             msg_box("No data directory specified.", icon="ERROR")
         else:
+            if scene.objects.active and scene.objects.active.type == 'LAMP':
+                self.filepath = os.path.join(os.path.dirname(self.filepath), scene.objects.active.madtracks.descriptor)
+                scene.madtracks.ini_io_type = 'Descriptor'
             context.window_manager.fileselect_add(self)
         return {"RUNNING_MODAL"}
 

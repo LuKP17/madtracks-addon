@@ -88,6 +88,12 @@ def prev_update_func(self, context):
         msg_box("Object isn't an AI node", icon='ERROR')
         return
 
+def toggle_soft_spot(self, context):
+    scene = context.scene
+    obj = context.active_object
+    obj.data.energy = 0.8 if self.soft_spot else 1.0
+    obj.data.spot_blend = 0.3 if self.soft_spot else 0.15
+
 
 class MadObjectProperties(bpy.types.PropertyGroup):
     # Common
@@ -132,6 +138,12 @@ class MadObjectProperties(bpy.types.PropertyGroup):
         name = "Casts in-game shadows",
         default = False,
         description = "Cast in-game shadows used by cars"
+    )
+    soft_spot = BoolProperty(
+        name = "Soft Spot",
+        default = False,
+        description = "Spot is softer",
+        update = toggle_soft_spot
     )
 
     # Trackparts

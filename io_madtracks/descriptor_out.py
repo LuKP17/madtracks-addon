@@ -36,7 +36,7 @@ def export_file(filepath, context):
     scene = context.scene
     props = scene.madtracks
 
-    # export INI file taking the descriptor property as the filename
+    # export INI file
     obj = scene.objects.active
     object_type = obj.madtracks.object_type
     filename = os.path.basename(filepath)
@@ -53,6 +53,7 @@ def export_file(filepath, context):
 
 
 def export_light(scene, filepath, obj):
+    props = scene.madtracks
     if not obj.type == 'LAMP':
         set_error('exporting light descriptor', "Object isn't a Blender lamp")
         return
@@ -60,8 +61,10 @@ def export_light(scene, filepath, obj):
     with open(os.path.dirname(filepath) + os.path.sep + filename, 'w') as fini:
         fini.write("[object]\n")
         fini.write("ObjectType = \"light\"\n")
-        # NOTE saving on object custom properties, this prop will need to be changed manually
-        fini.write("LightingMethod = 0\n")
+        if props.lighting_method == "STATIC":
+            fini.write("LightingMethod = 0\n")
+        if props.lighting_method == "LIGHTMAP":
+            fini.write("LightingMethod = 3\n")
         fini.write("LightShape = ")
         if obj.data.type == 'SUN':
             fini.write(str(LIGHT_SHAPE_DIRECTIONAL) + '\n')
@@ -74,10 +77,10 @@ def export_light(scene, filepath, obj):
             fini.write("Radius = {}\n".format(int(obj.data.distance)))
             fini.write("RGBColor = {}\n".format(vector_format(to_madtracks_color(obj.data.color))))
         elif obj.data.type == 'SPOT':
-            if obj.data.energy == 1.0:
-                fini.write(str(LIGHT_SHAPE_SPOT) + '\n')
-            else:
+            if obj.madtracks.soft_spot:
                 fini.write(str(LIGHT_SHAPE_SPOTSOFT) + '\n')
+            else:
+                fini.write(str(LIGHT_SHAPE_SPOT) + '\n')
             fini.write("ConeAngle = {}\n".format(int(degrees(obj.data.spot_size) // 2)))
             fini.write("Radius = {}\n".format(int(obj.data.distance)))
             fini.write("RGBColor = {}\n".format(vector_format(to_madtracks_color(obj.data.color))))

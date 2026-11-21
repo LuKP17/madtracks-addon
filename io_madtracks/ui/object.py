@@ -58,3 +58,5 @@ class MadTracksObjectPanel(bpy.types.Panel):
             if objprops.descriptor and obj.madtracks.object_type == 'light':
                 box.label("Light Properties", icon="LAMP_SPOT")
                 box.prop(objprops, "cast_shadows")
+                if obj.data.type == 'SPOT':
+                    box.prop(objprops, "soft_spot")

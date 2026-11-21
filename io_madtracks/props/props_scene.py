@@ -39,6 +39,11 @@ INI_CATEGORIES = (
     ("Descriptor", "Object descriptor", "", 1),
 )
 
+LIGHTING_METHODS = (
+    ("STATIC", "Static" ,"Affect static objects"),
+    ("LIGHTMAP", "Lightmap", "Doesn't affect objects"),
+)
+
 def check_ref(self, context):
     scene = context.scene
     obj = scene.madtracks.trackpart_ref
@@ -85,6 +90,11 @@ class MadSceneProperties(bpy.types.PropertyGroup):
         name = "Reverse Paths",
         default = False,
         description = "AI paths are reversed when exporting"
+    )
+    lighting_method = EnumProperty(
+        name = "Light Method",
+        description = "(for lights) What the light affects",
+        items = LIGHTING_METHODS
     )
 
     # Trackpart editor

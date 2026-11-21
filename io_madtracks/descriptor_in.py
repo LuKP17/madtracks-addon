@@ -195,7 +195,7 @@ def import_light(section, filename, scene):
     if shape == LIGHT_SHAPE_DIRECTIONAL:
         obj.data.type = 'SUN'
         obj.data.color = rgb
-        obj.data.energy = 0.80
+        obj.data.energy = 0.8
     elif shape == LIGHT_SHAPE_AMBIENT:
         obj.data.type = 'AREA'
         obj.data.energy = 0
@@ -220,8 +220,7 @@ def import_light(section, filename, scene):
         # Blender specific parameters
         obj.data.falloff_type = 'CUSTOM_CURVE'
         if shape == LIGHT_SHAPE_SPOTSOFT:
-            obj.data.energy = 0.8
-            obj.data.spot_blend = 0.3
+            obj.madtracks.soft_spot = True
 
     # optional light param
     # light shadows dictated by car shadow parameter
