@@ -198,11 +198,3 @@ def update_spec_cam(section, cam):
             param.value = to_madtracks_scale(cam.location[2])
         elif param.name.lower() == "radius":
             param.value = to_madtracks_scale(sqrt(cam.location[0]**2 + cam.location[1]**2))
-        elif param.name.lower() == "uprange":
-            param.value = settings['uprange']
-        elif param.name.lower() == "rotspeed":
-            param.value = settings['rotspeed']
-        elif param.name.lower() == "upspeed":
-            param.value = settings['upspeed']
-        elif param.name.lower() == "introlength":
-            param.value = settings['introlength']
