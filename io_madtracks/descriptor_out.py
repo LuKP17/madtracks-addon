@@ -69,7 +69,7 @@ def export_light(scene, filepath, obj):
         if obj.data.type == 'SUN':
             fini.write(str(LIGHT_SHAPE_DIRECTIONAL) + '\n')
             fini.write("RGBColor = {}\n".format(vector_format(to_madtracks_color(obj.data.color))))
-        elif obj.data.type == 'AREA':
+        elif obj.data.type == 'HEMI':
             fini.write(str(LIGHT_SHAPE_AMBIENT) + '\n')
             fini.write("RGBColor = {}\n".format(vector_format(to_madtracks_color(scene.world.horizon_color))))
         elif obj.data.type == 'POINT':

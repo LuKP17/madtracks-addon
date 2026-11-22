@@ -40,8 +40,8 @@ INI_CATEGORIES = (
 )
 
 LIGHTING_METHODS = (
-    ("STATIC", "Static" ,"Affect static objects"),
-    ("LIGHTMAP", "Lightmap", "Doesn't affect objects"),
+    ("STATIC", "Static" ,"Affects objects"),
+    ("LIGHTMAP", "Lightmap", "Affects lightmap"),
 )
 
 def check_ref(self, context):

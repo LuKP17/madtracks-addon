@@ -197,7 +197,7 @@ def import_light(section, filename, scene):
         obj.data.color = rgb
         obj.data.energy = 0.8
     elif shape == LIGHT_SHAPE_AMBIENT:
-        obj.data.type = 'AREA'
+        obj.data.type = 'HEMI'
         obj.data.energy = 0
         # use scene lighting instead
         scene.world.light_settings.environment_color = 'SKY_COLOR'
@@ -223,12 +223,12 @@ def import_light(section, filename, scene):
             obj.madtracks.soft_spot = True
 
     # optional light param
-    # light shadows dictated by car shadow parameter
-    if 'dontcastshadow' in section.keys() and section['dontcastshadow'] == 1:
-        obj.data.shadow_method = 'NOSHADOW'
-    else:
-        obj.data.shadow_method = 'RAY_SHADOW'
-        obj.madtracks.cast_shadows = True
+    if obj.data.type != 'HEMI':
+        if 'dontcastshadow' in section.keys() and section['dontcastshadow'] == 1:
+            obj.data.shadow_method = 'NOSHADOW'
+        else:
+            obj.data.shadow_method = 'RAY_SHADOW'
+            obj.madtracks.cast_shadows = True
 
     # global Blender specific parameters
     obj.data.use_specular = False
