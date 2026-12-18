@@ -6,7 +6,7 @@
 #-------------------------------------------------------------------------------
 
 """
-Name:    ai_out
+Name:    gra_out
 Purpose: Exports level .gra files.
 
 Description:

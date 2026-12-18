@@ -95,8 +95,8 @@ class ImportMad(bpy.types.Operator):
             dam_in.import_file(self.filepath, scene)
         
         elif frmt == FORMAT_GRA:
-            from . import ai_in
-            ai_in.import_file(self.filepath, scene)
+            from . import gra_in
+            gra_in.import_file(self.filepath, scene)
         
         elif frmt == FORMAT_LDL:
             from . import ldl_in
@@ -227,8 +227,8 @@ class ExportMad(bpy.types.Operator):
             level_out.export_file(self.filepath, scene)
         
         elif frmt == FORMAT_GRA:
-            from . import ai_out
-            ai_out.export_file(self.filepath, scene)
+            from . import gra_out
+            gra_out.export_file(self.filepath, scene)
         
         else:
             msg_box("Format not yet supported: {}".format(FORMATS[frmt]))

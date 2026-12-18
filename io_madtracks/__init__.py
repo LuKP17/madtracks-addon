@@ -87,10 +87,10 @@ if "trackpart" in locals():
     imp.reload(trackpart)
 if "ai" in locals():
     imp.reload(ai)
-if "ai_in" in locals():
-    imp.reload(ai_in)
-if "ai_out" in locals():
-    imp.reload(ai_out)
+if "gra_in" in locals():
+    imp.reload(gra_in)
+if "gra_out" in locals():
+    imp.reload(gra_out)
 if "ldl_in" in locals():
     imp.reload(ldl_in)
 if "lightmap" in locals():

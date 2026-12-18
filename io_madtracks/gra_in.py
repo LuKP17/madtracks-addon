@@ -6,7 +6,7 @@
 #-------------------------------------------------------------------------------
 
 """
-Name:    ai_in
+Name:    gra_in
 Purpose: Imports level .gra files.
 
 Description:
