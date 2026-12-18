@@ -1,10 +1,9 @@
-# Copyright (C) 2024-2026  Lucas Pottier
+# Mad Tracks Blender add-on, based on Re-Volt Addon for Blender by Marvin Thiel.
+# Copyright (C) 2026  Lucas Pottier
 #
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
-#-----------------------------------------------------------------------------
-# Mad Tracks Blender Add-on, based on Re-Volt Blender Add-on.
-#-----------------------------------------------------------------------------
+#-------------------------------------------------------------------------------
 
 """
 Name:    descriptor_in
