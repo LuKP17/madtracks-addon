@@ -107,13 +107,13 @@ from .props.props_mat import *
 
 bl_info = {
 "name": "Mad Tracks",
-"author": "Lucas Pottier, original author: Marvin Thiel",
-"version": (19, 12, 30),
+"author": "Lucas Pottier",
+"version": (0, 99, 0),
 "blender": (2, 79, 0),
 "location": "File > Import-Export",
 "description": "Import and export Mad Tracks file formats.",
-"wiki_url": "https://github.com/LuKP17/madtracks-addon",
-"tracker_url": "https://github.com/LuKP17/madtracks-addon/issues",
+"wiki_url": "https://github.com/LuKP17/madtracks-addon/tree/v1.0.0-alpha",
+"tracker_url": "https://github.com/LuKP17/madtracks-addon/issues/new",
 "support": 'COMMUNITY',
 "category": "Import-Export"
 }
