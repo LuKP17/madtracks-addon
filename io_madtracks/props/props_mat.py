@@ -26,12 +26,12 @@ class MadMaterialProperties(bpy.types.PropertyGroup):
     has_rgba = BoolProperty(
         name = "Use RGBA",
         default = False,
-        description = "Use diffuse color and alpha of the material"
+        description = "Use \"Diffuse color\" and \"Alpha\" material properties"
     )
     has_brightness = BoolProperty(
         name = "Use Brightness",
         default = False,
-        description = "Tied to material light emission"
+        description = "Use \"Emit\" material property"
     )
     rgba_save = FloatVectorProperty(
         name = "RGBA save",

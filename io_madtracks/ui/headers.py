@@ -26,10 +26,10 @@ class MadTracksIOToolPanel(bpy.types.Panel):
         props = context.scene.madtracks
 
         box = self.layout.box()
-        box.label("Work Directory:")
+        box.label("Work Folder:")
         box.prop(props, "work_dir", text="")
         if props.work_dir == "":
-            box.label("No directory specified", icon="ERROR")
+            box.label("Folder path not specified", icon="ERROR")
 
         row = self.layout.row(align=True)
         row.operator("import_scene.madtracks", text="Import", icon="IMPORT")

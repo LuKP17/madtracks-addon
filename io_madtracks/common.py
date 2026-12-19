@@ -222,7 +222,7 @@ def get_errors():
         errors = "The following errors have been encountered:\n\n"
         for error in ERRORS:
             errors += "~ ERROR while {}:\n     {}\n\n".format(error, ERRORS[error])
-        errors += "Check the console if available for more information."
+        errors += "Check the console for more information."
     else:
         errors = "Successfully completed."
 

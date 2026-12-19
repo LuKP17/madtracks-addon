@@ -54,7 +54,7 @@ class ImportMad(bpy.types.Operator):
         bpy.ops.object.select_all(action='DESELECT')
 
         if frmt == FORMAT_UNK:
-            msg_box("Unknown format.")
+            msg_box("File format not supported.")
             return {'CANCELLED'}
         
         if frmt == FORMAT_INI:
@@ -103,7 +103,7 @@ class ImportMad(bpy.types.Operator):
             ldl_in.import_file(self.filepath, scene)
         
         else:
-            msg_box("Format not yet supported: {}".format(FORMATS[frmt]))
+            msg_box("Format not yet supported for import: {}".format(FORMATS[frmt]))
             return {'CANCELLED'}
         
         # ensure correct scene ligthing
@@ -147,7 +147,8 @@ class ImportMad(bpy.types.Operator):
         frmt = get_format(space.params.directory + space.params.filename)
 
         if frmt == FORMAT_UNK:
-            layout.label("Unknown format", icon="ERROR")
+            if space.params.filename:
+                layout.label("File format not supported", icon="ERROR")
             return
 
         if frmt == FORMAT_INI:
@@ -178,7 +179,7 @@ class ImportMad(bpy.types.Operator):
 
     def invoke(self, context, event):
         if context.scene.madtracks.work_dir == "":
-            msg_box("No data directory specified.", icon="ERROR")
+            msg_box("Work folder path is missing.", icon="ERROR")
         else:
             if os.path.basename(self.filepath) == "":
                 self.filepath = context.scene.madtracks.work_dir + os.path.sep
@@ -208,7 +209,7 @@ class ExportMad(bpy.types.Operator):
         dprint("Exporting {}".format(self.filepath))
         
         if frmt == FORMAT_UNK:
-            msg_box("Unknown format.")
+            msg_box("File format not supported.")
             return {'CANCELLED'}
 
         if frmt == FORMAT_INI:
@@ -231,7 +232,7 @@ class ExportMad(bpy.types.Operator):
             gra_out.export_file(self.filepath, scene)
         
         else:
-            msg_box("Format not yet supported: {}".format(FORMATS[frmt]))
+            msg_box("Format not yet supported for export: {}".format(FORMATS[frmt]))
             return {'CANCELLED'}
 
         end_time = time.time() - start_time
@@ -265,7 +266,8 @@ class ExportMad(bpy.types.Operator):
         frmt = get_format(space.params.filename)
 
         if frmt == FORMAT_UNK:
-            layout.label("Unknown format", icon="ERROR")
+            if space.params.filename:
+                layout.label("File format not supported", icon="ERROR")
             return
 
         if frmt == FORMAT_INI:
@@ -293,7 +295,7 @@ class ExportMad(bpy.types.Operator):
         scene = context.scene
 
         if scene.madtracks.work_dir == "":
-            msg_box("No data directory specified.", icon="ERROR")
+            msg_box("Work folder path is missing.", icon="ERROR")
         else:
             if scene.objects.active and scene.objects.active.type == 'LAMP':
                 self.filepath = os.path.join(os.path.dirname(self.filepath), scene.objects.active.madtracks.descriptor)
@@ -349,7 +351,7 @@ class ButtonTrackpartReference(bpy.types.Operator):
 class ButtonTrackpartSelectLinked(bpy.types.Operator):
     bl_idname = "trackpart.select_linked"
     bl_label = "Select Linked"
-    bl_description = "Extend the selection to the end of the tracks"
+    bl_description = "Extend the selection to the end of the track(s)"
 
     def execute(self, context):
         scene = context.scene
@@ -399,28 +401,6 @@ class ButtonAIAddNode(bpy.types.Operator):
         scene = context.scene
 
         ai.add_user(context)
-
-        # Gets any encountered errors
-        errors = get_errors()
-        if "uccess" not in errors:
-            msg_box(
-                "{}\n".format(errors),
-                icon="ERROR"
-            )
-        context.window.cursor_set("DEFAULT")
-        return {"FINISHED"}
-
-
-class ButtonAIRenameNodes(bpy.types.Operator):
-    bl_idname = "ai.rename_nodes"
-    bl_label = "Rename Nodes"
-    bl_description = "Rename all AI nodes with their IDs. Done automatically when exporting"
-
-    def execute(self, context):
-        scene = context.scene
-        props = scene.madtracks
-
-        ai.rename_nodes(scene)
 
         # Gets any encountered errors
         errors = get_errors()
@@ -502,7 +482,7 @@ CAMERAS EDITOR -----------------------------------------------------------------
 class ButtonCamerasCreate(bpy.types.Operator):
     bl_idname = "camera.create_spec_cams"
     bl_label = "Create Cameras"
-    bl_description = "Add intro/outro cameras at the 3D view origin. The intro cam will be selected"
+    bl_description = "Add intro/outro cameras at the 3D view origin. The intro camera will be selected"
 
     def execute(self, context):
         scene = context.scene

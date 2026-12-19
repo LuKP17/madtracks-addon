@@ -10,8 +10,7 @@ Name:    props_scene
 Purpose: Provides the scene data class for Mad Tracks meshes.
 
 Description:
-The scene properties are misused for storing settings as well as 
-level information.
+The scene properties are used for storing misc settings as well as level information.
 
 """
 
@@ -29,8 +28,8 @@ from ..trackpart import *
 
 # needed to allow exporting files outside of the extracted game folder
 INI_CATEGORIES = (
-    ("Level", "Level instances", "", 0),
-    ("Descriptor", "Object descriptor", "", 1),
+    ("Level", "Level instances", "Files from the \"Levels\" folder", 0),
+    ("Descriptor", "Object descriptor", "Files from the \"Descriptors\" folder", 1),
 )
 
 LIGHTING_METHODS = (
@@ -49,9 +48,9 @@ def check_ref(self, context):
 class MadSceneProperties(bpy.types.PropertyGroup):
     # General
     work_dir = StringProperty(
-        name = "Work Directory",
+        name = "Work Folder",
         default = "",
-        description = "Extracted Mad Tracks data.zip folder path. Importing/exporting files within this directory is recommended"
+        description = "Folder path of the extracted Mad Tracks data.zip archive to import/export game files from"
     )
 
     # Import/Export
@@ -63,12 +62,12 @@ class MadSceneProperties(bpy.types.PropertyGroup):
     as_instance = BoolProperty(
         name = "As Level Instance",
         default = True,
-        description = "Import objects in a lightmappable way, reusable by level importer and convenient for level editing"
+        description = "Import the object as a simplified level instance, convenient for level editing (required for baking lightmaps)"
     )
     ldo_debug_info = BoolProperty(
         name = "LDO Debug Info",
         default = False,
-        description = "Enable all LDO debug info"
+        description = "Print LDO debug info to the console"
     )
     level_import_raceline = BoolProperty(
         name = "Import Raceline",
@@ -83,7 +82,7 @@ class MadSceneProperties(bpy.types.PropertyGroup):
     reverse_ai_paths = BoolProperty(
         name = "Reverse Paths",
         default = False,
-        description = "AI paths are reversed when exporting"
+        description = "Export reversed AI paths"
     )
     lighting_method = EnumProperty(
         name = "Light Method",

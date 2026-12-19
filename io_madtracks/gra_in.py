@@ -10,6 +10,7 @@ Name:    gra_in
 Purpose: Imports level .gra files.
 
 Description:
+GRA level files contain nodes and edges for AI navigation.
 
 """
 

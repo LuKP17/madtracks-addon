@@ -9,15 +9,12 @@
 Name:    madstructs
 Purpose: Reading and writing Mad Tracks binary files
 
-See docs/ for file formats specifications.
+See docs/ for file formats specification.
 
-The following data structures have been reconstructed from scratch,
-by analyzing binary files in a hex editor, with the help of debug messages
-thrown by the game when messing around with byte values.
-
+The following data structures have been reverse engineered using a hex editor,
+with the help of debug messages thrown by the game when messing around with byte values.
 Files can be successfully read or written with the current understanding
-of Mad Tracks's file formats, but some classes names or attributes can be wrong.
-Especially since some values appeared in only one data file and required guess work.
+of Mad Tracks's file formats, but some classes names or attributes may be wrong.
 """
 
 import struct

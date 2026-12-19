@@ -10,7 +10,7 @@ Name:    props_obj
 Purpose: Provides the object data class for Mad Tracks meshes.
 
 Description:
-Objects in Mad Tracks can be of different types or used for debugging only.
+Objects in Mad Tracks can be of different types.
 
 """
 
